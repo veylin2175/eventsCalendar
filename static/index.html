@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events Calendar</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>📅 Events Calendar</h1>
+        <div class="user-section">
+            <button id="createUserBtn">Создать пользователя</button>
+            <span id="userIdDisplay">User ID: Не создан</span>
+        </div>
+    </header>
+
+    <main>
+        <div class="event-form">
+            <h2>Создать новое событие</h2>
+            <form id="createEventForm">
+                <input type="date" id="eventDate" required>
+                <textarea id="eventText" placeholder="Описание события" required></textarea>
+                <button type="submit">Создать событие</button>
+            </form>
+        </div>
+
+        <div class="events-section">
+            <h2>Мои события</h2>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="day">За день</button>
+                <button class="filter-btn" data-filter="week">За неделю</button>
+                <button class="filter-btn" data-filter="month">За месяц</button>
+            </div>
+
+            <div class="events-list" id="eventsList">
+                <p class="no-events">Событий нет</p>
+            </div>
+        </div>
+    </main>
+</div>
+
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <h3>Новый пользователь создан</h3>
+        <p>Ваш User ID: <span id="modalUserId"></span></p>
+        <p>Сохраните этот ID для дальнейшего использования</p>
+        <button id="modalOkBtn">OK</button>
+    </div>
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>

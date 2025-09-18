@@ -1,0 +1,16 @@
+CREATE TABLE IF NOT EXISTS users
+(
+    user_id    SERIAL PRIMARY KEY,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS event
+(
+    id         SERIAL PRIMARY KEY,
+    user_id    INTEGER NOT NULL REFERENCES users (user_id) ON DELETE CASCADE,
+    date       DATE    NOT NULL,
+    text       TEXT    NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    reminded   BOOLEAN   DEFAULT FALSE,
+    archived   BOOLEAN   DEFAULT FALSE
+);
